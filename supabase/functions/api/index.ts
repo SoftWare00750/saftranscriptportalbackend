@@ -46,6 +46,32 @@ function toStudentJSON(row: any) {
   }
 }
 
+function toResultJSON(row: any) {
+  return {
+    id: row.id,
+    studentId: row.student_id,
+    courseCode: row.course_code,
+    courseTitle: row.course_title,
+    term: row.term,
+    creditHours: Number(row.credit_hours),
+    grade: row.grade,
+    gradePoints: Number(row.grade_points),
+  }
+}
+
+// GPA is the standard 5-point Nigerian university scale (A=5 ... F=0),
+// credit-weighted: sum(gradePoints * creditHours) / sum(creditHours).
+function summarizeResults(results: ReturnType<typeof toResultJSON>[]) {
+  const totalCredits = results.reduce((sum, r) => sum + r.creditHours, 0)
+  const qualityPoints = results.reduce((sum, r) => sum + r.creditHours * r.gradePoints, 0)
+  const gpa = totalCredits > 0 ? qualityPoints / totalCredits : 0
+  return {
+    totalCredits,
+    gpa: Math.round(gpa * 100) / 100,
+    courseCount: results.length,
+  }
+}
+
 function toRequestJSON(row: any) {
   return {
     id: row.id,
@@ -252,6 +278,33 @@ app.patch('/students/:studentId', async (c) => {
   if (error) return c.json({ error: error.message }, 500)
   if (!data) return c.json({ error: 'Student not found' }, 404)
   return c.json(toStudentJSON(data))
+})
+
+// ---- Academic results (course grades) ----
+// Powers the actual grades table on the downloadable transcript PDF —
+// student-facing, so this only ever needs a studentId, never a request id.
+app.get('/students/:studentId/results', async (c) => {
+  const studentId = c.req.param('studentId')
+  const { supabaseAdmin } = c.var.supabaseContext
+
+  const student = await supabaseAdmin
+    .from('students')
+    .select('student_id')
+    .eq('student_id', studentId)
+    .maybeSingle()
+  if (student.error) return c.json({ error: student.error.message }, 500)
+  if (!student.data) return c.json({ error: 'Student not found' }, 404)
+
+  const { data, error } = await supabaseAdmin
+    .from('results')
+    .select('*')
+    .eq('student_id', studentId)
+    .order('term')
+    .order('course_code')
+  if (error) return c.json({ error: error.message }, 500)
+
+  const results = data.map(toResultJSON)
+  return c.json({ results, summary: summarizeResults(results) })
 })
 
 // ---- Requests ----
