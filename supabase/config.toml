@@ -1,0 +1,8 @@
+project_id = "zpbzyejalapmnoovsgqs"
+
+# This function uses `auth: 'none'` (see functions/api/index.ts) — it has no
+# authentication of its own, matching the original Express API. The platform
+# requires a valid JWT by default; without this override every request would
+# be rejected with 401 before it ever reached the function code.
+[functions.api]
+verify_jwt = false
