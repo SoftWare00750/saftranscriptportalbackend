@@ -1,0 +1,104 @@
+{
+  "students": [
+    {
+      "studentId": "STU-1001",
+      "fullName": "Amara Chukwu",
+      "email": "amara.chukwu@safu.edu",
+      "program": "B.Sc. Computer Science"
+    },
+    {
+      "studentId": "STU-1002",
+      "fullName": "David Okon",
+      "email": "david.okon@safu.edu",
+      "program": "B.A. Economics"
+    },
+    {
+      "studentId": "STU-1003",
+      "fullName": "Grace Adeyemi",
+      "email": "grace.adeyemi@safu.edu",
+      "program": "B.Eng. Civil Engineering"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "studentId": "STU-1001",
+      "studentName": "Amara Chukwu",
+      "email": "amara.chukwu@safu.edu",
+      "program": "B.Sc. Computer Science",
+      "termCompleted": "Spring 2026",
+      "purpose": "Graduate school application",
+      "deliveryMethod": "Electronic PDF",
+      "copies": 1,
+      "notes": "",
+      "status": "approved",
+      "missingFields": [],
+      "holds": [],
+      "reviewNote": "",
+      "reviewedBy": "A. Records Officer",
+      "createdAt": "2026-07-20T09:15:00.000Z",
+      "updatedAt": "2026-07-22T14:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "studentId": "STU-1001",
+      "studentName": "Amara Chukwu",
+      "email": "amara.chukwu@safu.edu",
+      "program": "B.Sc. Computer Science",
+      "termCompleted": "Fall 2025",
+      "purpose": "Employment",
+      "deliveryMethod": "Mailed hard copy",
+      "copies": 2,
+      "notes": "",
+      "status": "pending",
+      "missingFields": [],
+      "holds": [
+        "holdBalance"
+      ],
+      "reviewNote": "",
+      "reviewedBy": "",
+      "createdAt": "2026-08-05T11:30:00.000Z",
+      "updatedAt": "2026-08-05T11:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "studentId": "STU-1002",
+      "studentName": "David Okon",
+      "email": "david.okon@safu.edu",
+      "program": "B.A. Economics",
+      "termCompleted": "Spring 2026",
+      "purpose": "Transfer credit",
+      "deliveryMethod": "Both",
+      "copies": 1,
+      "notes": "Needed before Sept 1 deadline",
+      "status": "declined",
+      "missingFields": [],
+      "holds": [
+        "holdDiscipline"
+      ],
+      "reviewNote": "Disciplinary hold on file must be cleared with the Dean of Students.",
+      "reviewedBy": "A. Records Officer",
+      "createdAt": "2026-07-28T08:00:00.000Z",
+      "updatedAt": "2026-07-30T10:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "studentId": "STU-1003",
+      "studentName": "Grace Adeyemi",
+      "email": "grace.adeyemi@safu.edu",
+      "program": "B.Eng. Civil Engineering",
+      "termCompleted": "Spring 2026",
+      "purpose": "Personal records",
+      "deliveryMethod": "Electronic PDF",
+      "copies": 1,
+      "notes": "",
+      "status": "pending",
+      "missingFields": [],
+      "holds": [],
+      "reviewNote": "",
+      "reviewedBy": "",
+      "createdAt": "2026-08-10T13:45:00.000Z",
+      "updatedAt": "2026-08-10T13:45:00.000Z"
+    }
+  ]
+}
