@@ -224,6 +224,36 @@ app.get('/students/:studentId', async (c) => {
   return c.json(toStudentJSON(data))
 })
 
+app.patch('/students/:studentId', async (c) => {
+  const studentId = c.req.param('studentId')
+  const { supabaseAdmin } = c.var.supabaseContext
+  const body = await c.req.json().catch(() => ({}))
+
+  const patch: Record<string, unknown> = {}
+  if (typeof body.fullName === 'string') {
+    const trimmed = body.fullName.trim()
+    if (!trimmed) return c.json({ error: 'fullName cannot be empty' }, 400)
+    patch.full_name = trimmed
+  }
+  if (typeof body.program === 'string' && body.program.trim()) {
+    patch.program = body.program.trim()
+  }
+
+  if (Object.keys(patch).length === 0) {
+    return c.json({ error: 'No editable fields provided' }, 400)
+  }
+
+  const { data, error } = await supabaseAdmin
+    .from('students')
+    .update(patch)
+    .eq('student_id', studentId)
+    .select()
+    .maybeSingle()
+  if (error) return c.json({ error: error.message }, 500)
+  if (!data) return c.json({ error: 'Student not found' }, 404)
+  return c.json(toStudentJSON(data))
+})
+
 // ---- Requests ----
 app.get('/requests', async (c) => {
   const { supabaseAdmin } = c.var.supabaseContext

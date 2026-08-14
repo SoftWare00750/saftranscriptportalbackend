@@ -203,6 +203,25 @@ app.get('/api/students/:studentId', (req, res) => {
   res.json(student)
 })
 
+app.patch('/api/students/:studentId', (req, res) => {
+  const db = readDB()
+  const student = db.students.find((s) => s.studentId === req.params.studentId)
+  if (!student) return res.status(404).json({ error: 'Student not found' })
+
+  const body = req.body || {}
+  if (typeof body.fullName === 'string') {
+    const trimmed = body.fullName.trim()
+    if (!trimmed) return res.status(400).json({ error: 'fullName cannot be empty' })
+    student.fullName = trimmed
+  }
+  if (typeof body.program === 'string' && body.program.trim()) {
+    student.program = body.program.trim()
+  }
+
+  writeDB(db)
+  res.json(student)
+})
+
 // Requests
 app.get('/api/requests', (req, res) => {
   const { requests } = readDB()
